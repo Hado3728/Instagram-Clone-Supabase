@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --ig-blue: #0095f6;
+  --ig-border: #dbdbdb;
+  --ig-text: #262626;
+  --ig-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--ig-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ig-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

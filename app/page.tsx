@@ -1,0 +1,379 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { createClient } from "@/lib/supabase";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    if (!identifier.trim() || !password.trim()) {
+      setError("Please enter your username/email and password.");
+      return;
+    }
+
+    setLoading(true);
+    const supabase = createClient();
+
+    const { error: authError } = await supabase.auth.signInWithPassword({
+      email: identifier,
+      password,
+    });
+
+    setLoading(false);
+
+    if (authError) {
+      setError(authError.message || "Invalid credentials. Please try again.");
+    } else {
+      router.push("/dashboard");
+    }
+  };
+
+  return (
+    <div className="page-container">
+      <main className="main-wrap">
+        {/* ── Left Content (Logo, Tagline, Collage) ── */}
+        <div className="left-content">
+          <div className="left-image-container">
+            <Image
+              src="/left-panel.png"
+              alt="Instagram Branding"
+              width={703}
+              height={632}
+              className="hero-image"
+              priority
+            />
+          </div>
+        </div>
+
+        {/* ── Right Content (Login Form) ── */}
+        <div className="right-content">
+          <div className="form-container">
+            <h2 className="login-title">Log into Instagram</h2>
+
+            <form onSubmit={handleLogin} className="auth-form">
+              <input
+                type="text"
+                placeholder="Mobile number, username or email"
+                className="form-input"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                className="form-input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+
+              {error && <p className="error-text">{error}</p>}
+
+              <button type="submit" className="login-button" disabled={loading}>
+                {loading ? "Logging in..." : "Log in"}
+              </button>
+            </form>
+
+            <div className="forgot-password-wrap">
+              <Link href="/forgot-password" virtual-id="forgot-password" className="forgot-password-link">
+                Forgot password?
+              </Link>
+            </div>
+
+            <div className="action-buttons">
+              <Link href="/facebook-unavailable" className="custom-pill-btn secondary-style">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="#1877f2">
+                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z" />
+                </svg>
+                Log in with Facebook
+              </Link>
+
+              <Link href="/signup" className="custom-pill-btn primary-outline-style">
+                Create new account
+              </Link>
+            </div>
+
+            <div className="meta-footer-logo">
+              <Image
+                src="/meta-logo.png"
+                alt="Meta logo"
+                width={110}
+                height={50}
+                className="meta-image"
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* ── Global Footer ── */}
+      <footer className="footer-area">
+        <nav className="footer-nav">
+          <a href="#" className="footer-link">Meta</a>
+          <a href="#" className="footer-link">About</a>
+          <a href="#" className="footer-link">Blog</a>
+          <a href="#" className="footer-link">Jobs</a>
+          <a href="#" className="footer-link">Help</a>
+          <a href="#" className="footer-link">API</a>
+          <a href="#" className="footer-link">Privacy</a>
+          <a href="#" className="footer-link">Terms</a>
+          <a href="#" className="footer-link">Locations</a>
+          <a href="#" className="footer-link">Instagram Lite</a>
+          <a href="#" className="footer-link">Meta AI</a>
+          <a href="#" className="footer-link">Threads</a>
+          <a href="#" className="footer-link">Contact Uploading & Non-Users</a>
+          <a href="#" className="footer-link">Meta Verified</a>
+        </nav>
+        <div className="footer-bottom">
+          <span className="lang-select">English <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z" /></svg></span>
+          <span className="copyright">© 2026 Instagram from Meta</span>
+        </div>
+      </footer>
+
+      {/* GLOBAL OVERRIDES for Next.js Links to ensure pill shapes work */}
+      <style jsx global>{`
+        .custom-pill-btn {
+          height: 48px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          border-radius: 24px;
+          text-decoration: none !important;
+          font-size: 15px;
+          font-weight: 600;
+          width: 100%;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        .secondary-style {
+          border: 1px solid #dbdbdb !important;
+          color: #1877f2 !important;
+          background: #ffffff;
+        }
+        .secondary-style:hover {
+          background: #f8f8f8;
+          border-color: #c8c8c8 !important;
+        }
+        .primary-outline-style {
+          border: 1px solid #0095f6 !important;
+          color: #0095f6 !important;
+          background: #ffffff;
+        }
+        .primary-outline-style:hover {
+          background: #f0f9ff;
+        }
+      `}</style>
+
+      <style jsx>{`
+        .page-container {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          background: #ffffff;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .main-wrap {
+          flex: 1;
+          display: flex;
+          align-items: stretch;
+        }
+
+        /* ── Left Content (Merged Image) ── */
+        .left-content {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+
+        .left-image-container {
+          max-width: 600px;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+        }
+
+        .hero-image {
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+        }
+
+        /* ── Right Content (Form) ── */
+        .right-content {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          padding-left: 80px;
+        }
+
+        .form-container {
+          max-width: 380px;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .login-title {
+          font-size: 16px;
+          font-weight: 500;
+          color: #262626;
+          margin-bottom: 24px;
+          text-align: left;
+        }
+
+        .auth-form {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .form-input {
+          height: 48px;
+          padding: 0 16px;
+          border: 1px solid #dbdbdb;
+          border-radius: 12px;
+          font-size: 14px;
+          background: #ffffff;
+          transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+          border-color: #a8a8a8;
+          outline: none;
+        }
+
+        .form-input::placeholder {
+          color: #737373;
+        }
+
+        .error-text {
+          color: #ed4956;
+          font-size: 12px;
+          text-align: center;
+          margin: 4px 0;
+        }
+
+        .login-button {
+          height: 48px;
+          background-color: #0095f6;
+          color: white;
+          border: none;
+          border-radius: 24px;
+          font-weight: 600;
+          font-size: 14px;
+          cursor: pointer;
+          transition: opacity 0.2s;
+          margin-top: 10px;
+        }
+
+        .login-button:hover:not(:disabled) {
+          background-color: #1a1a1a;
+          opacity: 0.9;
+        }
+
+        .login-button:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+
+        .forgot-password-wrap {
+          display: flex;
+          justify-content: center;
+          margin-top: 20px;
+        }
+
+        .forgot-password-link {
+          font-size: 14px;
+          color: #262626;
+          text-decoration: none;
+          font-weight: 500;
+        }
+
+        .forgot-password-link:hover {
+          text-decoration: underline;
+        }
+
+        .action-buttons {
+          margin-top: 56px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .meta-footer-logo {
+          margin-top: 64px;
+          display: flex;
+          justify-content: center;
+        }
+
+        /* ── Footer Area ── */
+        .footer-area {
+          padding: 24px 16px 48px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+          border-top: 1px solid #dbdbdb;
+        }
+
+        .footer-nav {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px 24px;
+        }
+
+        .footer-link {
+          font-size: 12px;
+          color: #737373;
+          text-decoration: none;
+        }
+
+        .footer-link:hover {
+          text-decoration: underline;
+        }
+
+        .footer-bottom {
+          display: flex;
+          gap: 24px;
+          align-items: center;
+          color: #737373;
+          font-size: 12px;
+        }
+
+        .lang-select {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+          .right-content { padding-left: 40px; }
+        }
+
+        @media (max-width: 900px) {
+          .main-wrap { flex-direction: column; align-items: center; }
+          .left-content { display: none; }
+          .right-content { padding-left: 0; justify-content: center; padding-top: 64px; }
+          .form-container { width: 90%; max-width: 400px; }
+        }
+      `}</style>
+    </div>
+  );
+}
