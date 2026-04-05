@@ -182,18 +182,18 @@ export default function LoginPage() {
           transition: all 0.2s ease;
         }
         .secondary-style {
-          border: 1px solid #dbdbdb !important;
+          border: 1px solid var(--border-color) !important;
           color: #1877f2 !important;
-          background: #ffffff;
+          background: var(--btn-secondary-bg);
         }
         .secondary-style:hover {
-          background: #f8f8f8;
+          background: var(--btn-secondary-hover);
           border-color: #c8c8c8 !important;
         }
         .primary-outline-style {
           border: 1px solid #0095f6 !important;
           color: #0095f6 !important;
-          background: #ffffff;
+          background: var(--btn-secondary-bg);
         }
         .primary-outline-style:hover {
           background: #f0f9ff;
@@ -201,11 +201,42 @@ export default function LoginPage() {
       `}</style>
 
       <style jsx>{`
+        :root {
+          --bg-color: #ffffff;
+          --text-color: #262626;
+          --secondary-text: #737373;
+          --border-color: #dbdbdb;
+          --input-bg: #ffffff;
+          --btn-secondary-bg: #ffffff;
+          --btn-secondary-hover: #f8f8f8;
+          --link-color: #00376b;
+          --error-color: #ed4956;
+          --divider-color: #dbdbdb;
+          --meta-logo-filter: none;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --bg-color: #000000;
+            --text-color: #f5f5f5;
+            --secondary-text: #a8a8a8;
+            --border-color: #262626;
+            --input-bg: #121212;
+            --btn-secondary-bg: #121212;
+            --btn-secondary-hover: #1a1a1a;
+            --link-color: #e0f1ff;
+            --error-color: #ff5a60;
+            --divider-color: #262626;
+            --meta-logo-filter: invert(1);
+          }
+        }
+
         .page-container {
           min-height: 100vh;
           display: flex;
           flex-direction: column;
-          background: #ffffff;
+          background: var(--bg-color);
+          color: var(--text-color);
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
@@ -256,7 +287,7 @@ export default function LoginPage() {
         .login-title {
           font-size: 16px;
           font-weight: 500;
-          color: #262626;
+          color: var(--text-color);
           margin-bottom: 24px;
           text-align: left;
         }
@@ -270,10 +301,11 @@ export default function LoginPage() {
         .form-input {
           height: 48px;
           padding: 0 16px;
-          border: 1px solid #dbdbdb;
+          border: 1px solid var(--border-color);
           border-radius: 12px;
           font-size: 14px;
-          background: #ffffff;
+          background: var(--input-bg);
+          color: var(--text-color);
           transition: border-color 0.2s;
         }
 
@@ -287,7 +319,7 @@ export default function LoginPage() {
         }
 
         .error-text {
-          color: #ed4956;
+          color: var(--error-color);
           font-size: 12px;
           text-align: center;
           margin: 4px 0;
@@ -324,7 +356,7 @@ export default function LoginPage() {
 
         .forgot-password-link {
           font-size: 14px;
-          color: #262626;
+          color: var(--text-color);
           text-decoration: none;
           font-weight: 500;
         }
@@ -344,6 +376,7 @@ export default function LoginPage() {
           margin-top: 64px;
           display: flex;
           justify-content: center;
+          filter: var(--meta-logo-filter);
         }
 
         /* ── Footer Area ── */
@@ -353,7 +386,7 @@ export default function LoginPage() {
           flex-direction: column;
           align-items: center;
           gap: 16px;
-          border-top: 1px solid #dbdbdb;
+          border-top: 1px solid var(--border-color);
         }
 
         .footer-nav {
@@ -365,7 +398,7 @@ export default function LoginPage() {
 
         .footer-link {
           font-size: 12px;
-          color: #737373;
+          color: var(--secondary-text);
           text-decoration: none;
         }
 
@@ -377,7 +410,7 @@ export default function LoginPage() {
           display: flex;
           gap: 24px;
           align-items: center;
-          color: #737373;
+          color: var(--secondary-text);
           font-size: 12px;
         }
 
